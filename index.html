@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>وزارة الصحة - نظام الربط الطبي الذكي</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-qb6Y6Y... (omit)" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="./CSS/styel.css" />
+
+</head>
+<body>
+
+  <!-- Login Overlay -->
+  <div id="loginOverlay" class="overlay">
+    <div class="login-box" role="dialog" aria-labelledby="loginTitle" aria-describedby="loginDesc">
+      <h2 id="loginTitle"><i class="fas fa-lock"></i> تسجيل الدخول</h2>
+      <p id="loginDesc">نظام مخصص لموظفي الرعاية الصحية فقط.</p>
+
+      <input type="text" id="usernameInput" placeholder="اسم المستخدم (doctor)" autocomplete="username" />
+      <input type="password" id="passwordInput" placeholder="كلمة المرور (123)" autocomplete="current-password" />
+      <button id="loginBtn" class="primary">دخول</button>
+
+      <p id="loginMessage" class="error-msg hidden" role="alert">بيانات الدخول غير صحيحة.</p>
+    </div>
+  </div>
+
+  <!-- Main Content (hidden until login) -->
+  <div id="mainContent" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1>وزارة الصحة</h1>
+        <span class="subtitle">نظام الربط الطبي الذكي</span>
+      </div>
+
+      <div class="topbar-right">
+        <span id="welcomeText" class="welcome">مرحبًا</span>
+        <button id="toggleTheme" title="تبديل الوضع">🌙</button>
+        <button id="logoutBtn" class="secondary">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <main class="container" role="main">
+      <section class="search-panel" aria-labelledby="searchTitle">
+        <h2 id="searchTitle">بحث سريع بالرقم القومي</h2>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="أدخل الرقم القومي بالضبط..." inputmode="numeric" />
+          <button id="searchBtn" class="primary"><i class="fas fa-search"></i> بحث</button>
+        </div>
+      </section>
+
+      <section id="resultsArea" class="hidden" aria-live="polite"></section>
+    </main>
+
+    <footer class="footer">
+      <small>حقوق الطبع © وزارة الصحة — نظام الربط الطبي الذكي</small>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./JS/main.js"></script>
+  <script src="./JS/data.js"></script>
+  <script src="./JS/utils.js"></script>
+</body>
+</html>

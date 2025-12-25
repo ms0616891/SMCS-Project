@@ -1,0 +1,287 @@
+/* ✅ استيراد خط كايرو من Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+/* 🎨 تعريف ألوان وثوابت عامة لاستخدامها في كل مكان */
+:root{
+  --primary:#007b83;        /* اللون الأساسي للأزرار والعناصر الرئيسية */
+  --primary-dark:#005f63;   /* لون أغمق للـ hover */
+  --accent:#00b6c9;         /* لون إضافي لتزيين العناوين أو الأزرار */
+  --bg: rgba(255,255,255,0.4); /* خلفية شفافة عامة */
+  --glass-border: rgba(255,255,255,0.4); /* حدود زجاجية شفافة */
+  --danger: #dc3545;         /* اللون الأحمر للتحذيرات */
+  --caution: #ffc107;        /* اللون الأصفر للتنبيهات */
+  --good: #28a745;           /* اللون الأخضر للحالة الجيدة */
+  --text-dark: #222;         /* لون النص الأساسي */
+  --white: #fff;             /* الأبيض */
+}
+
+/* 🔄 إعادة ضبط القواعد العامة للصفحة */
+*{box-sizing:border-box}  /* جميع العناصر تحسب البُعد بالحدود */
+html,body{height:100%}
+
+/* 🎯 إعدادات عامة لهيكل الصفحة */
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif; /* استخدام خط كايرو */
+  direction: rtl;                    /* اتجاه النص من اليمين لليسار */
+  color: var(--text-dark);           /* لون النص */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  /* 🌆 خلفية الصفحة */
+  background-image: url('../image/Gemini_Generated_Image_icnxk2icnxk2icnx.png');
+  background-size: cover;          /* جعل الخلفية تغطي الشاشة بالكامل */
+  background-position: center;     /* وضع الصورة في المنتصف */
+  background-attachment: fixed;    /* تثبيت الصورة أثناء التمرير */
+  background-repeat: no-repeat;    /* منع تكرار الصورة */
+}
+
+/* 🏛️ الشريط العلوي (الهيدر) */
+.topbar{
+  display:flex;                             /* ترتيب أفقي للعناصر */
+  justify-content:space-between;            /* توزيع العناصر على الجانبين */
+  align-items:center;                       /* محاذاة العناصر عموديًا */
+  width:100%;
+  padding:18px 24px;
+  background: linear-gradient(90deg,var(--primary),var(--accent)); /* تدرج لوني جميل */
+  color:var(--white);
+  box-shadow:0 4px 12px rgba(0,0,0,0.12);   /* ظل خفيف */
+}
+
+.topbar h1{
+  margin:0;
+  font-size:1.4rem;
+  font-weight:700;                          /* عنوان غامق */
+}
+
+.subtitle{
+  display:block;
+  font-size:0.9rem;
+  opacity:0.95;                             /* درجة شفافية خفيفة */
+}
+
+.topbar-right{
+  display:flex;
+  gap:10px;
+  align-items:center;                       /* محاذاة الأزرار بجانب بعض */
+}
+
+/* 🔘 الأزرار العامة */
+button{
+  cursor:pointer;
+  border:0;
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:600;
+}
+
+/* زر رئيسي بلون الموقع */
+button.primary{
+  background:var(--primary);
+  color:white;
+  box-shadow:0 6px 18px rgba(0,123,131,0.18);
+}
+
+/* زر ثانوي بخلفية شفافة */
+button.secondary{
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,0.18);
+}
+
+/* زر تبديل الثيم (الوضع الليلي/النهاري) */
+button#toggleTheme{
+  background:transparent;
+  font-size:1.1rem;
+}
+
+/* 📦 الحاوية العامة للمحتوى */
+.container{
+  width:90%;
+  max-width:920px;
+  margin:28px auto;
+  background: var(--bg);
+  border-radius:14px;
+  padding:26px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.06); /* ظل خفيف أنيق */
+  backdrop-filter: blur(6px);              /* تأثير زجاجي خفيف */
+  border:1px solid rgba(0,123,131,0.12);   /* حدود شفافة */
+}
+
+/* 🔍 مربع البحث */
+.search-box{
+  display:flex;
+  gap:14px;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+/* حقل إدخال البحث */
+.search-box input{
+  width:360px;
+  max-width:100%;
+  padding:12px 14px;
+  border-radius:10px;
+  border:2px solid var(--primary);
+  font-size:1.05rem;
+  background:rgba(255,255,255,0.9);
+}
+
+/* تأثير عند التركيز على الحقل */
+.search-box input:focus{
+  outline:none;
+  box-shadow:0 6px 18px rgba(0,123,131,0.12);
+  border-color:var(--primary-dark);
+}
+
+/* 🔒 شاشة تسجيل الدخول (Overlay) */
+.overlay{
+  position:fixed;
+  inset:0;                                  /* تملأ الشاشة بالكامل */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(0,0,0,0.6);              /* خلفية شفافة داكنة */
+  z-index:9999;
+  backdrop-filter: blur(8px);               /* تأثير ضبابي على الخلفية */
+  animation:fadeIn .35s ease;               /* حركة ظهور ناعمة */
+}
+
+/* الصندوق الداخلي لتسجيل الدخول */
+.login-box{
+  width:380px;
+  padding:36px;
+  border-radius:16px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  border:1px solid var(--glass-border);
+  color:var(--white);
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.45);
+}
+
+.login-box h2{
+  font-size:1.6rem;
+  margin:8px 0 6px;
+}
+
+.login-box p{
+  margin:0 0 16px;
+  opacity:0.95;
+}
+
+/* حقول الإدخال داخل شاشة الدخول */
+.login-box input{
+  width: calc(100% - 24px);
+  padding:12px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.2);
+  font-size:1rem;
+  background:rgba(255,255,255,0.95);
+  color:#333;
+}
+
+/* زر الدخول */
+.login-box button{
+  width:100%;
+  margin-top:8px;
+  padding:12px;
+  border-radius:10px;
+}
+
+/* 🔴 رسالة الخطأ عند فشل تسجيل الدخول */
+.error-msg{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 12px;
+  background: rgba(220,53,69,0.9);
+  color:var(--white);
+  border-radius:8px;
+}
+
+/* إخفاء العناصر */
+.hidden{display:none}
+
+/* 📊 منطقة عرض النتائج */
+#resultsArea{
+  margin-top:22px;
+  padding:18px;
+  border-radius:12px;
+  background:rgba(255,255,255,0.7);
+  border:1px solid rgba(0,123,131,0.12);
+  backdrop-filter: blur(5px);
+  transition:all .4s ease;
+  opacity:0;
+  transform:translateY(8px);
+}
+
+/* عند عرض النتائج */
+#resultsArea.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* عنوان الجدول */
+.table-title{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  color:var(--primary);
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+/* الجدول */
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  background:transparent;
+}
+
+/* خلايا الجدول */
+.data-table th,.data-table td{
+  padding:12px 10px;
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  font-size:1rem;
+  text-align:center;
+}
+
+/* رأس الجدول */
+.data-table th{
+  background:var(--primary);
+  color:white;
+  border-bottom:none;
+}
+
+/* صفوف البيانات */
+.data-table td{
+  background:rgba(255,255,255,0.9);
+  color:#222;
+}
+
+/* ❤️ ألوان حالة القلب */
+.heart-normal{color:var(--good);font-weight:700}     /* طبيعي */
+.heart-caution{color:var(--caution);font-weight:700} /* تحذيري */
+.heart-warning{color:var(--danger);font-weight:700;animation:pulse 1s infinite alternate} /* خطر */
+
+/* 📱 تنسيق الشاشات الصغيرة */
+@media (max-width:600px){
+  .search-box{flex-direction:column}   /* جعل البحث عمودي */
+  .topbar{padding:14px}
+  .login-box{width:320px;padding:24px}
+}
+
+/* ✨ الحركات */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}} /* حركة الظهور */
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.03)}} /* نبض */
+
+/* 🦶 الفوتر */
+.footer{
+  text-align:center;
+  padding:18px;
+  color:#666;
+  font-size:0.9rem;
+}
